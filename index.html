@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Approval Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏦 Loan Approval Predictor</h1>
+    <p>Enter your details and our AI model will estimate your chances of loan approval.</p>
+  </header>
+
+  <main>
+    <form id="loanForm" class="card">
+      <h2>Applicant Details</h2>
+
+      <label>Monthly Income (₹)
+        <input type="number" id="income" placeholder="e.g. 50000" required min="1">
+      </label>
+
+      <label>Loan Amount (₹)
+        <input type="number" id="loan" placeholder="e.g. 500000" required min="1">
+      </label>
+
+      <label>Loan Term (months)
+        <input type="number" id="months" placeholder="e.g. 36" required min="1" max="360">
+      </label>
+
+      <label>Credit Score (300 - 900)
+        <input type="number" id="credit" placeholder="e.g. 720" required min="300" max="900">
+      </label>
+
+      <label>Years of Employment
+        <input type="number" id="years" placeholder="e.g. 4" required min="0" step="0.5">
+      </label>
+
+      <label>Existing Monthly EMIs (₹)
+        <input type="number" id="existingEmi" placeholder="0 if none" value="0" required min="0">
+      </label>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    <section id="result" class="card hidden">
+      <h2 id="verdict"></h2>
+
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="probText"></p>
+
+      <ul class="stats">
+        <li>Estimated EMI: <b id="emiText"></b></li>
+        <li>Debt-to-income ratio: <b id="dtiText"></b></li>
+      </ul>
+
+      <h3>Why?</h3>
+      <ul id="reasons"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>College AI Project • This is a demo, not real financial advice.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
